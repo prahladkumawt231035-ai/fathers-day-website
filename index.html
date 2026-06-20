@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Father's Day Papa Ji ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:#0f172a;
+    color:white;
+    font-family:Arial, sans-serif;
+    text-align:center;
+}
+
+#startBtn{
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    padding:15px 35px;
+    font-size:20px;
+    background:#ff4d6d;
+    color:white;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    z-index:9999;
+    box-shadow:0 0 20px #ff4d6d;
+}
+
+h1{
+    margin-top:100px;
+    color:#ffd700;
+    text-shadow:0 0 15px #ffd700;
+}
+
+.message{
+    width:85%;
+    margin:auto;
+    font-size:22px;
+    line-height:1.8;
+    padding:20px;
+}
+
+.gallery{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin:40px 20px;
+}
+
+.gallery img{
+    width:250px;
+    height:320px;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(255,255,255,0.3);
+    transition:0.5s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+.footer{
+    font-size:30px;
+    color:#ffd700;
+    margin:50px 0;
+}
+
+.heart{
+    position:fixed;
+    color:red;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px);
+    }
+    to{
+        transform:translateY(100vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button id="startBtn" onclick="startSurprise()">
+❤️ Start Surprise ❤️
+</button>
+
+<audio id="bgMusic" loop>
+    <source src="papasong.mp3" type="audio/mpeg">
+</audio>
+
+<h1>❤️ Happy Father's Day Papa Ji ❤️</h1>
+
+<div class="message">
+Dear Papa,<br><br>
+
+Aapne mujhe sirf chalna nahi sikhaya,
+balki gir kar dobara khade hona bhi sikhaya hai.
+
+Jab bhi mujhe dar laga,
+aapka saya meri dhaal ban kar khada raha.
+
+Aapki har qurbani aur har mehnat ke liye
+main dil se aabhari hoon.
+
+Aap mere pehle hero hain,
+aur hamesha rahenge.
+
+❤️ I Love You Papa ❤️
+</div>
+
+<h2>📸 Beautiful Memories</h2>
+
+<div class="gallery">
+    <img src="img1.jpg">
+    <img src="img2.jpg">
+    <img src="img3.jpg">
+    <img src="img4.jpg">
+</div>
+
+<div class="footer">
+❤️ Happy Father's Day Papa Ji ❤️
+</div>
+
+<script>
+function startSurprise(){
+    document.getElementById("bgMusic").play();
+    document.getElementById("startBtn").style.display="none";
+}
+
+function createHeart(){
+    const heart=document.createElement("div");
+
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(20+Math.random()*20)+"px";
+    heart.style.animationDuration=(3+Math.random()*5)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+}
+
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
